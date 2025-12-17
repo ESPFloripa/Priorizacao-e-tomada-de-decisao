@@ -14,6 +14,12 @@
             /* slate-50 */
         }
 
+        /* Scroll Suave */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 220px; /* Ajuste para compensar o header fixo */
+        }
+
         .activity-card {
             background-color: white;
             border-radius: 0.75rem;
@@ -164,7 +170,7 @@
             <h2 class="text-xl font-medium mt-2 text-yellow-400">Priorização e Tomada de Decisão</h2>
             <h3 class="text-sm font-light mt-4">Escola de Saúde Pública de Florianópolis</h3>
             
-            <p class="text-xs text-red-400 mt-8 italic">
+            <p class="text-xs text-gray-300 mt-8 italic">
                 Conteúdo restrito aos alunos regularmente matriculados no curso
             </p>
 
@@ -186,25 +192,41 @@
     <!-- Conteúdo Principal da Página (Oculto por padrão) -->
     <div id="main-content" class="hidden">
 
-        <!-- Cabeçalho -->
-        <header class="bg-cover bg-center relative shadow-md" style="background-image: url('https://i.imgur.com/bQigZL6.png');">
-            <!-- Overlay para escurecer a imagem e melhorar o contraste -->
-            <div class="absolute inset-0 bg-black/50 z-0"></div>
+        <!-- Cabeçalho Fixo -->
+        <header class="sticky top-0 z-40 shadow-md">
+            <!-- Topo do Header com Imagem -->
+            <div class="bg-cover bg-center relative" style="background-image: url('https://i.imgur.com/bQigZL6.png');">
+                <!-- Overlay para escurecer a imagem e melhorar o contraste -->
+                <div class="absolute inset-0 bg-black/50 z-0"></div>
 
-            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <!-- Altura aumentada (h-32) e padding (py-6) -->
-                <div class="flex justify-between items-center h-32 py-6">
-                    <div class="flex-shrink-0 flex items-center">
-                        <!-- Cor do ícone e texto alterada para branco -->
-                        <i data-lucide="graduation-cap" class="h-8 w-8 text-white"></i>
-                        <!-- Texto do cabeçalho alterado -->
-                        <span class="ml-3 text-2xl font-bold text-white">Priorização e Tomada de Decisão</span>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <!-- Altura aumentada (h-32) e padding (py-6) -->
+                    <div class="flex justify-between items-center h-32 py-6">
+                        <div class="flex-shrink-0 flex items-center">
+                            <!-- Cor do ícone e texto alterada para branco -->
+                            <i data-lucide="graduation-cap" class="h-8 w-8 text-white"></i>
+                            <!-- Texto do cabeçalho alterado -->
+                            <span class="ml-3 text-2xl font-bold text-white">Priorização e Tomada de Decisão</span>
+                        </div>
+                        <!-- Cor do texto alterada para cinza claro e texto adicionado -->
+                        <div class="text-sm font-medium text-gray-200 text-right">
+                            <div>Escola de Saúde Pública de Florianópolis</div>
+                            <div class="mt-2">Especialização em Liderança e Gestão em Saúde</div>
+                        </div>
                     </div>
-                    <!-- Cor do texto alterada para cinza claro e texto adicionado -->
-                    <div class="text-sm font-medium text-gray-200 text-right">
-                        <div>Escola de Saúde Pública de Florianópolis</div>
-                        <div class="mt-2">Especialização em Liderança e Gestão em Saúde</div>
-                    </div>
+                </div>
+            </div>
+
+            <!-- Menu de Acesso Rápido -->
+            <nav class="bg-teal-800 text-white shadow-inner">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <ul class="flex justify-center space-x-8 py-3 text-sm font-medium">
+                        <li><a href="#atividade-1" class="hover:text-teal-200 transition-colors">Atividade 1</a></li>
+                        <li><a href="#atividade-2" class="hover:text-teal-200 transition-colors">Atividade 2</a></li>
+                        <li><a href="#atividade-3" class="hover:text-teal-200 transition-colors">Atividade 3</a></li>
+                        <li><a href="#atividade-4" class="hover:text-teal-200 transition-colors">Atividade 4</a></li>
+                        <li><a href="#atividade-5" class="hover:text-teal-200 transition-colors">Atividade 5</a></li>
+                    </ul>
                 </div>
             </nav>
         </header>
@@ -226,7 +248,7 @@
 
 
             <!-- Atividade 1 -->
-            <section class="activity-card mb-16">
+            <section id="atividade-1" class="activity-card mb-16">
                 <span class="badge">Atividade 1 | 5 min</span>
                 <div class="p-6 md:p-8">
                     <h2 class="text-2xl font-bold text-gray-800 mb-3">Vídeo: Matriz de Eisenhower</h2>
@@ -253,7 +275,7 @@
             </section>
 
             <!-- Atividade 2 -->
-            <section class="activity-card mb-16">
+            <section id="atividade-2" class="activity-card mb-16">
                 <span class="badge">Atividade 2 | 10 min</span>
                 <div class="p-6 md:p-8">
                     <h2 class="text-2xl font-bold text-gray-800 mb-3">Exercício: Matriz de Eisenhower</h2>
@@ -274,7 +296,7 @@
             </section>
 
             <!-- Atividade 3 (Originalmente 5) -->
-            <section class="activity-card mb-16">
+            <section id="atividade-3" class="activity-card mb-16">
                 <span class="badge">Atividade 3 | 10 min</span>
                 <div class="p-6 md:p-8">
                     <h2 class="text-2xl font-bold text-gray-800 mb-3">Leitura: Matriz de Delegação</h2>
@@ -290,8 +312,8 @@
                     <!-- Legenda da Imagem -->
                     <p class="text-sm text-gray-600 italic text-center mt-6 mb-2">Matriz de Delegação - Ilustração:</p>
 
-                    <!-- Imagem -->
-                    <img src="https://i.imgur.com/9IVycs5.png" alt="[Imagem da Matriz de Delegação]" class="w-full rounded-lg shadow-md my-6" onerror="this.alt='Erro ao carregar a imagem da Matriz de Delegação'; this.src='https://placehold.co/800x600/e2e8f0/94a3b8?text=Matriz+Delega%C3%A7%C3%A3o';">
+                    <!-- Imagem (Substituída) -->
+                    <img src="https://i.imgur.com/kkczMii.png" alt="[Imagem da Matriz de Delegação]" class="w-full rounded-lg shadow-md my-6" onerror="this.alt='Erro ao carregar a imagem da Matriz de Delegação'; this.src='https://placehold.co/800x600/e2e8f0/94a3b8?text=Matriz+Delega%C3%A7%C3%A3o';">
 
                     <a href="https://drive.google.com/file/d/16dnBJpc_WY1YCbpN0YLlirO07RuU4zqQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-primary">
                         <i data-lucide="book-open" class="w-5 h-5 mr-2"></i>
@@ -308,7 +330,7 @@
             </section>
 
             <!-- Atividade 4 (Originalmente 3) -->
-            <section class="activity-card mb-16">
+            <section id="atividade-4" class="activity-card mb-16">
                 <span class="badge">Atividade 4 | 25 min</span>
                 <div class="p-6 md:p-8">
                     <h2 class="text-2xl font-bold text-gray-800 mb-3">Vídeo e Leitura: Cynefin Framework</h2>
@@ -388,7 +410,7 @@
             </section>
 
             <!-- Atividade 5 (Originalmente 4) -->
-            <section class="activity-card mb-16">
+            <section id="atividade-5" class="activity-card mb-16">
                 <span class="badge">Atividade 5 | 10 min</span>
                 <div class="p-6 md:p-8">
                     <h2 class="text-2xl font-bold text-gray-800 mb-3">Exercício: Cynefin Framework</h2>
