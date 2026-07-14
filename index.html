@@ -2,541 +2,64 @@
 <html lang="pt-br">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Priorização e Tomada de Decisão</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            /* slate-50 */
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priorização e Tomada de Decisão | ESP Florianópolis</title>
 
-        /* Scroll Suave */
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 220px; /* Ajuste para compensar o header fixo */
-        }
+  <meta name="description" content="Aula EAD - Priorização e Tomada de Decisão. Especialização em Liderança e Gestão em Saúde - Escola de Saúde Pública de Florianópolis.">
 
-        .activity-card {
-            background-color: white;
-            border-radius: 0.75rem;
-            /* 12px */
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-            border: 1px solid #e2e8f0;
-            /* slate-200 */
-        }
+  <style>
+    :root {
+      /* Altura da barra de aviso do Apps Script */
+      --barra-google: 14pt;
+    }
 
-        .activity-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        .activity-card section {
-            padding: 1.5rem 2rem;
-            /* 24px 32px */
-        }
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f8fafc;
+    }
 
-        .badge {
-            display: inline-block;
-            background-color: #cffafe;
-            /* cyan-100 */
-            color: #0e7490;
-            /* cyan-700 */
-            font-weight: 600;
-            font-size: 0.875rem;
-            /* 14px */
-            padding: 0.25rem 0.75rem;
-            /* 4px 12px */
-            border-radius: 9999px;
-            /* full */
-            border: 1px solid #67e8f9;
-            /* cyan-300 */
-        }
+    /* Moldura que recorta o topo do iframe */
+    .moldura {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
 
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.75rem 1.25rem;
-            /* 12px 20px */
-            border-radius: 0.5rem;
-            /* 8px */
-            font-weight: 600;
-            text-align: center;
-            color: white;
-            background-color: #0d9488;
-            /* teal-600 */
-            transition: background-color 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: #0f766e;
-            /* teal-700 */
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.625rem 1.25rem;
-            /* 10px 20px */
-            border-radius: 0.5rem;
-            /* 8px */
-            font-weight: 600;
-            text-align: center;
-            color: #0f766e;
-            /* teal-700 */
-            background-color: #f0fdfa;
-            /* teal-50 */
-            border: 1px solid #5eead4;
-            /* teal-300 */
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        .btn-secondary:hover {
-            background-color: #ccfbf1;
-            /* teal-100 */
-        }
-
-        .checkbox-primary {
-            width: 1.25rem;
-            /* 20px */
-            height: 1.25rem;
-            /* 20px */
-            border-radius: 0.375rem;
-            /* 6px */
-            border-color: #94a3b8;
-            /* slate-400 */
-            color: #0d9488;
-            /* teal-600 */
-        }
-
-        .checkbox-primary:focus {
-            ring: 2px solid #0d9488;
-            ring-offset: 2px;
-        }
-
-        /* Acordeão */
-        .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.5s ease-in-out;
-        }
-
-        .accordion-content.open {
-            max-height: 5000px;
-            /* Altura suficiente para o conteúdo */
-        }
-
-        .accordion-button .accordion-icon {
-            transition: transform 0.3s ease;
-        }
-
-        .accordion-button.open .accordion-icon {
-            transform: rotate(180deg);
-        }
-
-        /* Regras da animação de Shake */
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-            20%, 40%, 60%, 80% { transform: translateX(5px); }
-        }
-
-        .animate-shake {
-            animation: shake 0.5s ease-in-out;
-        }
-    </style>
+    /* O iframe sobe pela altura da barra e ganha altura extra
+       equivalente, ocultando o aviso do Google */
+    .moldura iframe {
+      position: absolute;
+      top: calc(-1 * var(--barra-google));
+      left: 0;
+      width: 100%;
+      height: calc(100% + var(--barra-google));
+      border: 0;
+      display: block;
+    }
+  </style>
 </head>
 
-<body class="bg-slate-50">
+<body>
 
-    <!-- Tela de Login -->
-    <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-cover bg-center" style="background-image: url('https://i.imgur.com/bQigZL6.png');">
-        <!-- Overlay -->
-        <div class="absolute inset-0 bg-black/60"></div>
-
-        <!-- Caixa de Conteúdo -->
-        <div class="relative z-10 w-full max-w-md p-8 text-center text-white">
-            
-            <i data-lucide="graduation-cap" class="h-16 w-16 mx-auto text-white mb-4"></i>
-            
-            <h1 class="text-2xl font-bold">Especialização em Liderança e Gestão em Saúde</h1>
-            <h2 class="text-xl font-medium mt-2 text-yellow-400">Priorização e Tomada de Decisão</h2>
-            <h3 class="text-sm font-light mt-4">Escola de Saúde Pública de Florianópolis</h3>
-            
-            <p class="text-xs text-gray-300 mt-8 italic">
-                Conteúdo restrito aos alunos regularmente matriculados no curso
-            </p>
-
-            <form id="login-form" class="mt-6">
-                <label for="password-input" class="block text-sm font-medium text-gray-200 mb-2">Por favor, insira a senha para acessar esta aula</label>
-                <input type="password" id="password-input" class="w-full px-4 py-2 text-gray-900 bg-white/90 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="********">
-                
-                <button id="login-button" type="submit" class="w-full mt-4 btn-primary bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
-                    Entrar
-                </button>
-                
-                <p id="error-message" class="text-red-400 text-sm mt-3 h-4"></p> <!-- Altura fixa para evitar pulo -->
-            </form>
-
-        </div>
-    </div>
-
-
-    <!-- Conteúdo Principal da Página (Oculto por padrão) -->
-    <div id="main-content" class="hidden">
-
-        <!-- Cabeçalho Fixo -->
-        <header class="sticky top-0 z-40 shadow-md">
-            <!-- Topo do Header com Imagem -->
-            <div class="bg-cover bg-center relative" style="background-image: url('https://i.imgur.com/bQigZL6.png');">
-                <!-- Overlay para escurecer a imagem e melhorar o contraste -->
-                <div class="absolute inset-0 bg-black/50 z-0"></div>
-
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <!-- Altura aumentada (h-32) e padding (py-6) -->
-                    <div class="flex justify-between items-center h-32 py-6">
-                        <div class="flex-shrink-0 flex items-center">
-                            <!-- Cor do ícone e texto alterada para branco -->
-                            <i data-lucide="graduation-cap" class="h-8 w-8 text-white"></i>
-                            <!-- Texto do cabeçalho alterado -->
-                            <span class="ml-3 text-2xl font-bold text-white">Priorização e Tomada de Decisão</span>
-                        </div>
-                        <!-- Cor do texto alterada para cinza claro e texto adicionado -->
-                        <div class="text-sm font-medium text-gray-200 text-right">
-                            <div>Escola de Saúde Pública de Florianópolis</div>
-                            <div class="mt-2">Especialização em Liderança e Gestão em Saúde</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Menu de Acesso Rápido -->
-            <nav class="bg-teal-800 text-white shadow-inner">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <ul class="flex justify-center space-x-8 py-3 text-sm font-medium">
-                        <li><a href="#atividade-1" class="hover:text-teal-200 transition-colors">Atividade 1</a></li>
-                        <li><a href="#atividade-2" class="hover:text-teal-200 transition-colors">Atividade 2</a></li>
-                        <li><a href="#atividade-3" class="hover:text-teal-200 transition-colors">Atividade 3</a></li>
-                        <li><a href="#atividade-4" class="hover:text-teal-200 transition-colors">Atividade 4</a></li>
-                        <li><a href="#atividade-5" class="hover:text-teal-200 transition-colors">Atividade 5</a></li>
-                    </ul>
-                </div>
-            </nav>
-        </header>
-
-        <!-- Conteúdo Principal -->
-        <main class="max-w-4xl mx-auto p-4 md:p-8 mt-8">
-
-            <!-- Introdução -->
-            <section class="mb-12">
-                <p class="text-lg text-gray-700 leading-relaxed mb-6">
-                    A tomada de decisão é um dos pilares para uma liderança efetiva. Esta aula apresenta métodos estruturados para categorizar e priorizar problemas e tarefas, como a Matriz de Eisenhower e o Cynefin Framework, permitindo que líderes tomem decisões mais informadas e estratégicas. Assista ao vídeo introdutório abaixo:
-                </p>
-
-                <!-- Vídeo de Boas Vindas -->
-                <div class="relative w-full overflow-hidden rounded-lg shadow-md" style="padding-top: 56.25%;">
-                    <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/iBpiLH5La2o" title="Vídeo de Boas Vindas" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-            </section>
-
-
-            <!-- Atividade 1 -->
-            <section id="atividade-1" class="activity-card mb-16">
-                <span class="badge">Atividade 1 | 5 min</span>
-                <div class="p-6 md:p-8">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Vídeo: Matriz de Eisenhower</h2>
-                    <p class="text-gray-700 mb-6">Assista ao vídeo sobre a Matriz de Eisenhower.</p>
-
-                    <!-- Vídeo -->
-                    <div class="relative w-full overflow-hidden rounded-lg shadow-md" style="padding-top: 56.25%;">
-                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/fjm9ofOSQAQ" title="YouTube video player - Matriz de Eisenhower" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-
-                    <!-- Legenda da Imagem Adicionada -->
-                    <p class="text-sm text-gray-600 italic text-center mt-6 mb-2">Matriz de Eisenhower - Ilustração:</p>
-
-                    <!-- Imagem -->
-                    <img src="https://i.imgur.com/NVz7Byc.png" alt="[Imagem da Matriz de Eisenhower]" class="w-full rounded-lg shadow-md my-6" onerror="this.alt='Erro ao carregar a imagem da Matriz de Eisenhower'; this.src='https://placehold.co/800x600/e2e8f0/94a3b8?text=Matriz+Eisenhower';">
-
-                    <div class="mt-6 pt-4 border-t border-gray-100 flex justify-end">
-                        <label class="flex items-center space-x-2 text-gray-500 cursor-pointer hover:text-gray-700 transition-colors">
-                            <input type="checkbox" class="checkbox-primary">
-                            <span>Marcar como concluída</span>
-                        </label>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Atividade 2 -->
-            <section id="atividade-2" class="activity-card mb-16">
-                <span class="badge">Atividade 2 | 10 min</span>
-                <div class="p-6 md:p-8">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Exercício: Matriz de Eisenhower</h2>
-                    <p class="text-gray-700 mb-6">Fazer o exercício constante no formulário a seguir:</p>
-
-                    <a href="https://forms.gle/sysiBmasXSMkXkJP8" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                        <i data-lucide="edit-3" class="w-5 h-5 mr-2"></i>
-                        Acessar Formulário
-                    </a>
-
-                    <div class="mt-6 pt-4 border-t border-gray-100 flex justify-end">
-                        <label class="flex items-center space-x-2 text-gray-500 cursor-pointer hover:text-gray-700 transition-colors">
-                            <input type="checkbox" class="checkbox-primary">
-                            <span>Marcar como concluída</span>
-                        </label>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Atividade 3 (Originalmente 5) -->
-            <section id="atividade-3" class="activity-card mb-16">
-                <span class="badge">Atividade 3 | 10 min</span>
-                <div class="p-6 md:p-8">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Leitura: Matriz de Delegação</h2>
-                    <p class="text-gray-700 mb-6">
-                        A Matriz de Delegação é um instrumento complementar à Matriz de Eisenhower que pode auxiliá-los na tomada de decisão quanto à execução ou delegação de tarefas ou atividades.
-                    </p>
-
-                    <!-- Vídeo -->
-                    <div class="relative w-full overflow-hidden rounded-lg shadow-md my-4" style="padding-top: 56.25%;">
-                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/M_TQ_T9c9Jo" title="YouTube video player - Matriz de Delegação" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-
-                    <!-- Legenda da Imagem -->
-                    <p class="text-sm text-gray-600 italic text-center mt-6 mb-2">Matriz de Delegação - Ilustração:</p>
-
-                    <!-- Imagem (Substituída) -->
-                    <img src="https://i.imgur.com/kkczMii.png" alt="[Imagem da Matriz de Delegação]" class="w-full rounded-lg shadow-md my-6" onerror="this.alt='Erro ao carregar a imagem da Matriz de Delegação'; this.src='https://placehold.co/800x600/e2e8f0/94a3b8?text=Matriz+Delega%C3%A7%C3%A3o';">
-
-                    <a href="https://drive.google.com/file/d/16dnBJpc_WY1YCbpN0YLlirO07RuU4zqQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                        <i data-lucide="book-open" class="w-5 h-5 mr-2"></i>
-                        Acessar Matriz de Delegação
-                    </a>
-
-                    <div class="mt-6 pt-4 border-t border-gray-100 flex justify-end">
-                        <label class="flex items-center space-x-2 text-gray-500 cursor-pointer hover:text-gray-700 transition-colors">
-                            <input type="checkbox" class="checkbox-primary">
-                            <span>Marcar como concluída</span>
-                        </label>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Atividade 4 (Originalmente 3) -->
-            <section id="atividade-4" class="activity-card mb-16">
-                <span class="badge">Atividade 4 | 25 min</span>
-                <div class="p-6 md:p-8">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Vídeo e Leitura: Cynefin Framework</h2>
-                    <p class="text-gray-700 mb-6">Assista ao vídeo sobre a estrutura Cynefin e leia o texto de apoio.</p>
-
-                    <!-- Vídeo -->
-                    <div class="relative w-full overflow-hidden rounded-lg shadow-md my-4" style="padding-top: 56.25%;">
-                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/Jo3CM_xQVMI" title="YouTube video player - Cynefin Framework" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-
-                    <!-- Legenda da Imagem Adicionada -->
-                    <p class="text-sm text-gray-600 italic text-center mt-6 mb-2">Cynefin Framework - Ilustração:</p>
-
-                    <!-- Imagem -->
-                    <img src="https://i.imgur.com/BSxQ4PB.jpeg" alt="[Imagem do Cynefin Framework]" class="w-full rounded-lg shadow-md my-6" onerror="this.alt='Erro ao carregar a imagem do Cynefin Framework'; this.src='https://placehold.co/800x600/e2e8f0/94a3b8?text=Cynefin+Framework';">
-
-                    <hr class="my-6">
-
-                    <!-- Botão do Acordeão -->
-                    <button id="accordion-button" class="btn-secondary w-full">
-                        <i data-lucide="book-text" class="w-5 h-5 mr-2"></i>
-                        <span>Ler Texto de Apoio (Opcional)</span>
-                        <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 ml-auto"></i>
-                    </button>
-
-                    <!-- Conteúdo do Acordeão -->
-                    <div id="accordion-content" class="accordion-content mt-6">
-                        <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed p-6 bg-slate-100 rounded-lg">
-                            <p>O <strong>Cynefin Framework</strong> pode ser uma ferramenta extremamente útil para a tomada de decisões em instituições públicas de saúde, onde os problemas podem variar amplamente em termos de complexidade e urgência. Aplicar o Cynefin em um contexto de saúde permite que os gestores e líderes tomem decisões mais informadas e adequadas ao tipo específico de problema, melhorando a eficiência e a eficácia dos serviços oferecidos. Aqui está como o framework pode ser aplicado em diferentes tipos de problemas dentro do setor público de saúde:</p>
-
-                            <h4 class="font-semibold text-gray-800 mt-4">1. Domínio Simples (Óbvio ou Claro):</h4>
-                            <ul class="list-disc pl-5 space-y-2">
-                                <li><strong>Características:</strong> São problemas bem compreendidos, com soluções estabelecidas e causas e efeitos óbios. Em saúde pública, isso pode se referir a processos administrativos ou protocolos de atendimento que são repetitivos e amplamente conhecidos.</li>
-                                <li><strong>Abordagem de Decisão:</strong> "Melhores práticas". As decisões devem seguir procedimentos e protocolos estabelecidos, baseados em evidências sólidas e práticas reconhecidas. A principal preocupação é garantir que esses processos sejam executados com eficiência.</li>
-                                <li><strong>Exemplo:</strong> Processos como a distribuição de vacinas para grupos específicos, agendamento de consultas rotineiras, ou o controle de estoques de medicamentos. A implementação de protocolos padrão para o atendimento de doenças comuns, como resfriados ou gripe, também se enquadra aqui.</li>
-                            </ul>
-
-                            <h4 class="font-semibold text-gray-800 mt-4">2. Domínio Complicado:</h4>
-                            <ul class="list-disc pl-5 space-y-2">
-                                <li><strong>Características:</strong> Problemas que exigem análise de especialistas para serem compreendidos e resolvidos, mas cujas soluções podem ser aplicadas após um diagnóstico cuidadoso. Em instituições de saúde, isso pode envolver áreas que demandam conhecimentos especializados, como planejamento de políticas de saúde pública ou diagnóstico e tratamento de doenças não comuns.</li>
-                                <li><strong>Abordagem de Decisão:</strong> "Boas práticas". O papel dos gestores e líderes é buscar e aplicar soluções que sejam baseadas no conhecimento especializado, com o auxílio de especialistas médicos, pesquisadores e profissionais da área de saúde.</li>
-                                <li><strong>Exemplo:</strong> Planejamento de campanhas de saúde pública para controle de epidemias (como o controle da tuberculose ou malária) ou o desenvolvimento de políticas para atendimento a pacientes com doenças crônicas, como diabetes e hipertensão. Aqui, a análise profunda de dados e a consulta com especialistas são cruciais.</li>
-                            </ul>
-
-                            <h4 class="font-semibold text-gray-800 mt-4">3. Domínio Complexo:</h4>
-                            <ul class="list-disc pl-5 space-y-2">
-                                <li><strong>Características:</strong> Problemas em que não existe uma solução clara e as causas e efeitos só podem ser entendidos em retrospectiva. No setor de saúde, isso inclui questões que envolvem uma grande quantidade de variáveis, como as condições sociais, econômicas e culturais que afetam a saúde pública.</li>
-                                <li><strong>Abordagem de Decisão:</strong> "Prática emergente". As soluções emergem à medida que a situação se desenrola e novas informações são coletadas. Decisões precisam ser baseadas em experimentação, colaboração e aprendizagem contínua. Deve-se focar em protótipos, avaliações contínuas e adaptação conforme as necessidades vão sendo compreendidas.</li>
-                                <li><strong>Exemplo:</strong> A implementação de políticas públicas de saúde mental, que envolvem uma série de fatores interdependentes (como fatores sociais, econômicos, culturais e psicológicos), ou a resposta a surtos de doenças infecciosas conhecidas, como Dengue, onde a evolução da situação exige ajustes constantes nas estratégias de enfrentamento e tratamento.</li>
-                            </ul>
-
-                            <h4 class="font-semibold text-gray-800 mt-4">4. Domínio Caótico:</h4>
-                            <ul class="list-disc pl-5 space-y-2">
-                                <li><strong>Características:</strong> Situações de crise em que as relações de causa e efeito são totalmente desconhecidas, e a prioridade é agir de forma imediata para trazer algum tipo de estabilidade ou controle. No setor público de saúde, isso pode ocorrer em situações de emergência, como desastres naturais ou crises sanitárias súbitas.</li>
-                                <li><strong>Abordagem de Decisão:</strong> "Reagir". A principal prioridade é a ação imediata para estabilizar a situação. Em seguida, deve-se-á buscar compreender o que aconteceu e aplicar soluções mais eficazes. A capacidade de reagir rapidamente, com flexibilidade e foco na resolução do problema imediato, é essencial.</li>
-                                <li><strong>Exemplo:</strong> Resposta a um desastre natural que afeta a infraestrutura de saúde ou a resposta a uma epidemia repentina de uma doença altamente contagiosa. Durante uma crise como essa, é necessário implementar medidas emergenciais, como hospitais de campanha ou distribuição de recursos de forma urgente, e depois trabalhar para entender melhor a situação e planejar ações mais eficazes a longo prazo.</li>
-                            </ul>
-
-                            <h4 class="font-semibold text-gray-800 mt-4">Como implementar o Cynefin Framework na saúde pública:</h4>
-                            <ul class="list-disc pl-5 space-y-2">
-                                <li><strong>Diagnóstico do Tipo de Problema:</strong> O primeiro passo é identificar em qual domínio o problema em questão se encaixa. Isso pode ser feito por meio da coleta de informações, consulta com especialistas e análise de dados sobre a situação.</li>
-                                <li><strong>Escolha da Abordagem Adequada:</strong> Dependendo do domínio identificado, a abordagem de decisão muda. Para problemas simples, basta aplicar protocolos; para complicados, consulte especialistas; para complexos, adote um processo experimental; e para caóticos, aja imediatamente para controlar a situação.</li>
-                                <li><strong>Gestão da Resposta:</strong> Em situações mais complexas ou caóticas, é fundamental que os gestores de saúde se concentrem em gerenciar a resposta de maneira flexível e adaptativa. Isso significa monitorar constantemente a situação, ajustar estratégias conforme necessário e garantir a comunicação eficaz com a equipe e a população.</li>
-                                <li><strong>Cultura de Aprendizagem:</strong> O Cynefin Framework também destaca a importância da aprendizagem contínua, especialmente em contextos complexos e caóticos. A avaliação pós-crise, a análise de dados e o feedback dos profissionais de saúde e da comunidade são vitais para melhorar as respostas futuras.</li>
-                            </ul>
-                            <p class="mt-4">Aplicando o <strong>Cynefin Framework</strong> na saúde pública, as instituições podem ser mais ágeis e precisas na abordagem dos problemas. A chave é entender em qual domínio o problema se enquadra, escolher a abordagem de decisão apropriada e garantir que as decisões sejam adaptativas e baseadas em dados. Isso melhora não apenas a eficiência da gestão, mas também a eficácia dos cuidados prestados à população, especialmente em um ambiente de saúde pública onde a complexidade e a urgência são comuns.</p>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 pt-4 border-t border-gray-100 flex justify-end">
-                        <label class="flex items-center space-x-2 text-gray-500 cursor-pointer hover:text-gray-700 transition-colors">
-                            <input type="checkbox" class="checkbox-primary">
-                            <span>Marcar como concluída</span>
-                        </label>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Atividade 5 (Originalmente 4) -->
-            <section id="atividade-5" class="activity-card mb-16">
-                <span class="badge">Atividade 5 | 10 min</span>
-                <div class="p-6 md:p-8">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Exercício: Cynefin Framework</h2>
-                    <p class="text-gray-700 mb-6">Responda ao exercício constante no formulário:</p>
-
-                    <a href="https://forms.gle/4YuhxKvA4qcP46659" target="_blank" rel="noopener noreferrer" class="btn-primary mb-6">
-                        <i data-lucide="edit-3" class="w-5 h-5 mr-2"></i>
-                        Acessar Formulário
-                    </a>
-                </div>
-            </section>
-
-        </main>
-
-        <!-- Rodapé -->
-        <footer class="bg-white border-t border-slate-200 mt-16">
-            <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center text-gray-500">
-                <p>&copy; 2025 - Escola de Saúde Pública de Florianópolis. Todos os direitos reservados.</p>
-            </div>
-        </footer>
-    </div>
-    <!-- Fim do main-content -->
-
-
-    <script src="https://cdn.jsdelivr.net/npm/lucide-static@latest/dist/lucide.min.js"></script>
-
-    <script>
-        // Função para inicializar o app (acordeão e ícones)
-        function initializeApp() {
-            // --- 1. Configura o Acordeão ---
-            try {
-                const button = document.getElementById('accordion-button');
-                const content = document.getElementById('accordion-content');
-
-                if (button && content) {
-                    button.addEventListener('click', () => {
-                        button.classList.toggle('open');
-                        content.classList.toggle('open');
-
-                        const textSpan = button.querySelector('span');
-                        if (content.classList.contains('open')) {
-                            textSpan.textContent = 'Fechar Texto de Apoio';
-                        } else {
-                            textSpan.textContent = 'Ler Texto de Apoio (Opcional)';
-                        }
-                    });
-                } else {
-                    console.error("Acordeão não encontrado. Verifique IDs 'accordion-button' e 'accordion-content'.");
-                }
-            } catch (e) {
-                console.error("Erro ao configurar o acordeão:", e);
-            }
-
-            // --- 2. Configura os Ícones (com polling) ---
-            function setupIcons() {
-                if (typeof lucide !== 'undefined') {
-                    lucide.createIcons();
-                } else {
-                    setTimeout(setupIcons, 50);
-                }
-            }
-            setupIcons();
-        }
-
-        // --- Lógica da Tela de Login ---
-        document.addEventListener('DOMContentLoaded', () => {
-            const loginScreen = document.getElementById('login-screen');
-            const mainContent = document.getElementById('main-content');
-            const loginForm = document.getElementById('login-form');
-            const passwordInput = document.getElementById('password-input');
-            const errorMessage = document.getElementById('error-message');
-            
-            // Carrega ícone da tela de login imediatamente
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
-            } else {
-                setTimeout(() => { if (typeof lucide !== 'undefined') { lucide.createIcons(); } }, 100);
-            }
-
-
-            loginForm.addEventListener('submit', (e) => {
-                e.preventDefault(); // Impede o envio do formulário
-                
-                const password = passwordInput.value;
-                
-                // Senha correta
-                if (password === "esp2025") {
-                    loginScreen.style.display = 'none'; // Esconde a tela de login
-                    mainContent.classList.remove('hidden'); // Mostra o conteúdo principal
-                    initializeApp(); // Inicializa os scripts do app (acordeão, ícones)
-                } else {
-                    // Senha incorreta
-                    errorMessage.textContent = 'Senha incorreta. Tente novamente.';
-                    passwordInput.value = ""; // Limpa o campo
-                    passwordInput.focus();
-                    
-                    // Adiciona um leve "tremor" para feedback
-                    loginForm.classList.add('animate-shake');
-                    setTimeout(() => {
-                        loginForm.classList.remove('animate-shake');
-                    }, 500);
-                }
-            });
-            
-            // Bloco de código removido para corrigir o SecurityError
-            /*
-            // Adiciona a animação de "shake" ao CSS se não existir
-            if (!document.styleSheets[0].cssRules.length) {
-                document.styleSheets[0].insertRule(`
-                    @keyframes shake {
-                        0%, 100% { transform: translateX(0); }
-                        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-                        20%, 40%, 60%, 80% { transform: translateX(5px); }
-                    }
-                `, 0);
-                document.styleSheets[0].insertRule(`
-                    .animate-shake {
-                        animation: shake 0.5s ease-in-out;
-                    }
-                `, 1);
-            }
-            */
-
-
-        });
-    </script>
+  <div class="moldura">
+    <iframe
+      src="https://script.google.com/macros/s/AKfycbxtqB9qpVb5p2EAwXAF3B50WhEw7TVMLTCK79XdiHFZgHKEbhQXZAB153F4ESIo1xSgIA/exec"
+      title="Priorização e Tomada de Decisão"
+      allow="fullscreen; clipboard-write"
+      allowfullscreen>
+    </iframe>
+  </div>
 
 </body>
+
 </html>
